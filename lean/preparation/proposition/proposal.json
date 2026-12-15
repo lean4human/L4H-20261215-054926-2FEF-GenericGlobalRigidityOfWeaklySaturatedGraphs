@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Corollary 3.2. Fix r = d + 2≥ 4. Let G be a Kr-weakly saturated graph on at least r\nvertices. Then G is generically globally rigid in Rd if and only if it is (d + 1)-connected",
+      "id": "globalcompletion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    Relation.ReflTransGen (completesClique d) G ⊤ →\n    (genericallyGlobal G d ↔ highConnectivity G d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-de202f4732cf42369ef8cb74fa9d730160c8c07f",
+  "reading": {
+    "en": {
+      "contribution": "The criterion needs no minimal edge count.",
+      "credit": "Dubin and Peled derive Corollary 3.2 from the rigidity theorems recalled in Section 2.",
+      "motivation": "The equivalence isolates the connectivity threshold for generic global rigidity in this class.",
+      "statement": "Every generic placement in $\\mathbb R^d$ is determined up to congruence by its edge lengths among placements in that space if and only if deleting at most $d$ vertices always leaves a connected graph.",
+      "title": "Generic global rigidity of weakly saturated graphs"
+    },
+    "zh": {
+      "contribution": "这一判据无需最小边数假设。",
+      "credit": "Dubin 和 Peled 由第二节所列刚性定理推出推论 3.2。",
+      "motivation": "该等价关系确定了此图类满足泛型全局刚性的连通度门槛。",
+      "statement": "在 $\\mathbb R^d$ 中，每个泛型实现都由其边长在同维空间内唯一确定到全等，当且仅当删去至多 $d$ 个顶点后图总是连通。",
+      "title": "弱饱和图的泛型全局刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FEF-GenericGlobalRigidityOfWeaklySaturatedGraphs",
+  "review_scope": {
+    "boundary_cases": "After any allowed deletion at least two vertices remain.",
+    "correspondence": {
+      "conclusion": "Every generic placement in $\\mathbb R^d$ is determined up to congruence by its edge lengths among placements in that space if and only if deleting at most $d$ vertices always leaves a connected graph.",
+      "correspondence": "Equal squared distances for all pairs express congruence. Each disconnection yields a partition of the remaining vertices into two nonempty sets without cross edges.",
+      "definitions": "Let $d\\ge2$, $n\\ge d+2$, and let $G$ be a simple graph on $n$ vertices that can be completed by adding edges one at a time, each completing a new $K_{d+2}$. A placement is generic when its coordinates are algebraically independent over $\\mathbb Q$.",
+      "hypotheses": "The lower bound on the order and weak saturation apply in both directions.",
+      "reviewer": "site-review-x23gbtScbYBrAyHSKrrrmmeMIXfx8rMCwCk2ZhMeXmQ",
+      "scope": "p. 6, Corollary 3.2",
+      "source_statement": "Corollary 3.2. Fix r = d + 2≥ 4. Let G be a Kr-weakly saturated graph on at least r\nvertices. Then G is generically globally rigid in Rd if and only if it is (d + 1)-connected"
+    },
+    "dependencies": "Squared Euclidean lengths, finite cuts, algebraic independence and relation closure.",
+    "domains": "Real placements of labelled finite simple graphs.",
+    "nonvacuity": "A complete graph has both properties and permits a completion of length zero.",
+    "preparer": "site-publication-de202f4732cf42369ef8cb74fa9d730160c8c07f",
+    "reviewer": "site-review-x23gbtScbYBrAyHSKrrrmmeMIXfx8rMCwCk2ZhMeXmQ",
+    "source_sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
+    "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 6, Corollary 3.2",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled derive Corollary 3.2 from the rigidity theorems recalled in Section 2.",
+    "revision": "de202f4732cf42369ef8cb74fa9d730160c8c07f",
+    "sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef"
+  },
+  "source_digest": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
+  "sources": {
+    "README.md": {
+      "sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef squaredLength {n d : ℕ} (p : Fin n → Fin d → ℝ) (u v : Fin n) :=\n  ∑ i, (p u i - p v i)^2\n\ndef determinedIn {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) (D : ℕ) :=\n  ∀ q : Fin n → Fin D → ℝ,\n    (∀ u v, G.Adj u v → squaredLength p u v = squaredLength q u v) →\n    ∀ u v, squaredLength p u v = squaredLength q u v\n\ndef genericallyGlobal {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → determinedIn G p d\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    Relation.ReflTransGen (completesClique d) G ⊤ →\n    (genericallyGlobal G d ↔ highConnectivity G d)",
+    "state": "preparing",
+    "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12"
+  },
+  "target_id": "proposition"
+}

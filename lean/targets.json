@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FEF-GenericGlobalRigidityOfWeaklySaturatedGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12",
+      "source": {
+        "revision": "de202f4732cf42369ef8cb74fa9d730160c8c07f",
+        "path": "README.md",
+        "sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 6, Corollary 3.2",
+        "prior_credit": "Dubin and Peled derive Corollary 3.2 from the rigidity theorems recalled in Section 2."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every generic placement in $\\mathbb R^d$ is determined up to congruence by its edge lengths among placements in that space if and only if deleting at most $d$ vertices always leaves a connected graph.",
+          "title": "Generic global rigidity of weakly saturated graphs",
+          "value": "The equivalence isolates the connectivity threshold for generic global rigidity in this class."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb R^d$ 中，每个泛型实现都由其边长在同维空间内唯一确定到全等，当且仅当删去至多 $d$ 个顶点后图总是连通。",
+          "title": "弱饱和图的泛型全局刚性",
+          "value": "该等价关系确定了此图类满足泛型全局刚性的连通度门槛。"
+        }
+      }
+    }
+  }
 }

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12",
-      "source": {
-        "revision": "de202f4732cf42369ef8cb74fa9d730160c8c07f",
-        "path": "README.md",
-        "sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 6, Corollary 3.2",
-        "prior_credit": "Dubin and Peled derive Corollary 3.2 from the rigidity theorems recalled in Section 2."
-      },
       "reading": {
         "en": {
           "statement": "Every generic placement in $\\mathbb R^d$ is determined up to congruence by its edge lengths among placements in that space if and only if deleting at most $d$ vertices always leaves a connected graph.",
@@ -36,7 +23,44 @@
           "title": "弱饱和图的泛型全局刚性",
           "value": "该等价关系确定了此图类满足泛型全局刚性的连通度门槛。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "After any allowed deletion at least two vertices remain.",
+        "correspondence": {
+          "conclusion": "Every generic placement in $\\mathbb R^d$ is determined up to congruence by its edge lengths among placements in that space if and only if deleting at most $d$ vertices always leaves a connected graph.",
+          "correspondence": "Equal squared distances for all pairs express congruence. Each disconnection yields a partition of the remaining vertices into two nonempty sets without cross edges.",
+          "definitions": "Let $d\\ge2$, $n\\ge d+2$, and let $G$ be a simple graph on $n$ vertices that can be completed by adding edges one at a time, each completing a new $K_{d+2}$. A placement is generic when its coordinates are algebraically independent over $\\mathbb Q$.",
+          "hypotheses": "The lower bound on the order and weak saturation apply in both directions.",
+          "reviewer": "site-review-x23gbtScbYBrAyHSKrrrmmeMIXfx8rMCwCk2ZhMeXmQ",
+          "scope": "p. 6, Corollary 3.2",
+          "source_statement": "Corollary 3.2. Fix r = d + 2≥ 4. Let G be a Kr-weakly saturated graph on at least r\nvertices. Then G is generically globally rigid in Rd if and only if it is (d + 1)-connected"
+        },
+        "dependencies": "Squared Euclidean lengths, finite cuts, algebraic independence and relation closure.",
+        "domains": "Real placements of labelled finite simple graphs.",
+        "evidence": {
+          "audit_sha256": "bbe519778603473e123f4b85b9c7f08a64c4ea34b358b42822ab80b8ffbb74c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3faf399bc09bc404b71ca66fa86951962ab42e3e90d8d030c0c8a49cfca78167"
+        },
+        "nonvacuity": "A complete graph has both properties and permits a completion of length zero.",
+        "preparer": "site-publication-de202f4732cf42369ef8cb74fa9d730160c8c07f",
+        "reviewer": "site-review-x23gbtScbYBrAyHSKrrrmmeMIXfx8rMCwCk2ZhMeXmQ",
+        "source_sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
+        "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 6, Corollary 3.2",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled derive Corollary 3.2 from the rigidity theorems recalled in Section 2.",
+        "revision": "de202f4732cf42369ef8cb74fa9d730160c8c07f",
+        "sha256": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef"
+      },
+      "state": "ready",
+      "target_digest": "e6051025476025d92de7d9164382d9e37fc0b1d3cef905f54d03fe1dcbe22e12"
     }
   }
 }

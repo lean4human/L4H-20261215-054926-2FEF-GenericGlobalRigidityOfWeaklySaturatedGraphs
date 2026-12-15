@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest order is d plus two. The clique with one missing edge fills but its two endpoints have a separator of size d.",
+      "clause": "globalcompletion",
+      "conclusion": "The two directions equate generic global rigidity with connectivity at least d plus one.",
+      "definitions": "The completion condition uses r equal to d plus two and the right side checks all deleted subsets of size at most d.",
+      "dependencies": "The forward direction uses Hendrickson, and the reverse uses Alfakih, Kalai, and Connelly and Whiteley.",
+      "hypotheses": "There are at least r vertices and the only graph premise is weak saturation, without minimality.",
+      "nonvacuity": "The complete graph on d plus two labels is an instance of weak saturation and high connectivity.",
+      "quantifiers": "The dimension starts at two through the condition r at least four and every sufficiently large weakly saturated graph is covered.",
+      "scope_and_credit": "Corollary 3.2 on page six is credited to Dubin and Peled with these cited ingredients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3faf399bc09bc404b71ca66fa86951962ab42e3e90d8d030c0c8a49cfca78167",
+  "repository": "lean4human/L4H-20261215-054926-2FEF-GenericGlobalRigidityOfWeaklySaturatedGraphs",
+  "reviewer_operation": "site-review-x23gbtScbYBrAyHSKrrrmmeMIXfx8rMCwCk2ZhMeXmQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension starts at two through the condition r at least four and every sufficiently large weakly saturated graph is covered. The two directions equate generic global rigidity with connectivity at least d plus one. The forward direction uses Hendrickson, and the reverse uses Alfakih, Kalai, and Connelly and Whiteley. Corollary 3.2 on page six is credited to Dubin and Peled with these cited ingredients.",
+  "source_digest": "6be5adcb7debdbd49c7977bba75b52d00231f18ee5dd1e135261512be4ef47ef",
+  "target_id": "proposition"
+}
